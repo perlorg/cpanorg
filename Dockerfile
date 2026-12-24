@@ -2,6 +2,8 @@ FROM harbor.ntppool.org/dev/ticker:0.2.3 AS ticker
 
 FROM harbor.ntppool.org/perlorg/base-os:3.24.4
 
+LABEL org.opencontainers.image.source="https://github.com/perlorg/cpanorg"
+
 USER root
 RUN apk add \
     findutils \
