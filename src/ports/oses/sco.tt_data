@@ -1,0 +1,54 @@
+[%
+    # Setup information
+    os_config = {
+        # Name of the OS
+        name => 'SCO OpenServer',
+
+        # URL of the OS (e.g. http://www.microsoft.com/windows/)
+        url => 'https://www.xinuos.com/',
+
+        # Is it a specific vendor who runs the OS?
+        vendor => 'Xinuos',
+
+        # Specifying linux will add a 'see also'
+        kernel => '',
+
+        # When was this file last reviewed (yyyy-mm-dd)?
+        information_last_verified => '2026-12-28',
+    }
+%]
+
+[% BLOCK show_os %]
+
+<p>OpenServer 5 comes with an old Perl, or none at all. The package below
+installs beside it and leaves the system's own Perl alone.</p>
+
+[% PROCESS binary_view binary_source => [
+    {
+        name => 'SCO Expert',
+        url => 'https://github.com/scoexpert/Perl-for-SCO-OpenServer-5',
+        notes => 'Perl 5.44.0 for OpenServer 5.0.5, 5.0.6 and 5.0.7'
+    },
+]
+%]
+
+[% PROCESS version_view os_versions => {
+    versions => [
+    {
+    os_name => '',
+    os_version => '5.0.7',
+    os_release => '',
+    perl_version  => '5.8.8',
+    },
+
+    {
+    os_name => '',
+    os_version => '5.0.6',
+    os_release => '',
+    perl_version  => '5.6.0',
+    },
+    ],
+} %]
+
+
+[% END %]
